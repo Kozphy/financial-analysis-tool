@@ -1,0 +1,25 @@
+docs/architecture.md
+  s_be7467d8494cb0::t_305ff59e2b10de 101,131
+docs/deployment_automation.md
+  s_be7467d8494cb0::t_f60d470e96a985 5-6,37-38,110-112
+docs/data_pipeline.md
+  s_be7467d8494cb0::t_d6e8ad220c5586 53,58,64,67,70,124,132,138,141,144,158,161,163,165,167,179-181
+README.Docker.md
+  s_be7467d8494cb0::t_24ef26bf7103dd 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "80767477da299474bd5a853bcecee8c32192460e",
+  "prompts": {},
+  "sessions": {
+    "s_be7467d8494cb0": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "4f977ab2-5650-41aa-87bb-53e4627eff55",
+        "model": "default"
+      },
+      "human_author": "Zixsa <50504962+Kozphy@users.noreply.github.com>"
+    }
+  }
+}
