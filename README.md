@@ -1,8 +1,19 @@
 # Growth Equity / PE Underwriting Workflow
 
-A reproducible Python workflow for **public-company underwriting** aimed at Growth Equity, PE, and Deal Advisory readers.
+**Turn financial statements into a reproducible underwriting decision: cash bridges, DCF, sensitivity, risk signals and a memo whose numbers are locked by tests.**
 
-Hero path:
+**Problem:** spreadsheet underwriting mixes reported facts with assumptions, breaks silently when a formula changes, and is hard for a reviewer to reproduce. Every new company or quarter repeats the same manual work.
+
+**Solution:** a tested Python workflow (standard library only for the core) that keeps reported facts separate from analyst assumptions, computes the bridges and valuation, flags risks with explainable rules, and ends in a monitoring stance with a JSONL decision log.
+
+**Who this is for:** investment and deal teams (growth equity, PE, deal advisory, buy-side), finance and FP&A teams that repeat the same statement analysis every period, and anyone who needs an analysis a reviewer can re-run.
+
+**Example outcome** (Apple FY2025, published statements, illustrative assumptions): base case **$143.49** per share, downside **$114.84**, upside **$193.47**; about 78% of value sits in the terminal value, so the stance is **Watch**, not Invest.
+
+**Sample output:** [`docs/sample-report.md`](docs/sample-report.md) · full memo: [`case_studies/apple_fy2025.md`](case_studies/apple_fy2025.md)
+**Hire me for this:** [Financial Analysis Automation](SERVICE.md)
+
+How it works:
 
 ```text
 Accounting
@@ -172,7 +183,7 @@ FastAPI can expose the same logic as JSON for demos:
 - `GET /risk/{company}`, `GET /decisions/{company}`
 - `POST /pipeline/run`
 
-Optional surfaces (API / Streamlit / charts) exist for walkthroughs; they are **not** required for the IC memo and are not the hiring-facing hero.
+Optional surfaces (API / Streamlit / charts) exist for walkthroughs; they are **not** required for the IC memo and are not the main path.
 
 ### Quick examples
 
@@ -206,9 +217,21 @@ prices = [100, 103, 101, 108, 104, 111]
 returns = simple_returns(prices)
 ```
 
-## Interview one-liner
+## One-line summary
 
-> Audited Apple FY2025 underwriting workflow: accounting → cash bridges → DCF/sensitivity → risk → monitoring decision — with reproducible assumptions a PE associate can challenge.
+> Tested Apple FY2025 underwriting workflow: accounting → cash bridges → DCF/sensitivity → risk → monitoring decision — with reproducible assumptions a PE associate can challenge.
+
+## Service option
+
+I run this workflow as a paid analysis or adapt it to your data. See [SERVICE.md](SERVICE.md) for deliverables, scope and indicative pricing.
+
+| Level | What you get |
+|---|---|
+| Quick analysis | One company and period: cash bridge, DCF and sensitivity grid in a short memo |
+| Professional analysis | Up to three companies or periods, risk signals, scenarios, diligence gap list, decision memo |
+| Implementation | The workflow on your data format as a repeatable, tested tool |
+
+Request work: [open an Audit request](https://github.com/Kozphy/Kozphy/issues/new?template=audit-request.yml) · Portfolio: [kozphy.github.io](https://kozphy.github.io)
 
 ## Next milestones
 
