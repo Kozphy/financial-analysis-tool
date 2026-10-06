@@ -1,0 +1,21 @@
+SERVICE.md
+  s_be7467d8494cb0::t_f6958e843dfa40 1-72
+docs/sample-report.md
+  s_be7467d8494cb0::t_f7a77b5986f2a1 1-87
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "72cc976e6e51f08f003667e9c8c8f4d7babb7975",
+  "prompts": {},
+  "sessions": {
+    "s_be7467d8494cb0": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "4f977ab2-5650-41aa-87bb-53e4627eff55",
+        "model": "default"
+      },
+      "human_author": "Zixsa <50504962+Kozphy@users.noreply.github.com>"
+    }
+  }
+}
