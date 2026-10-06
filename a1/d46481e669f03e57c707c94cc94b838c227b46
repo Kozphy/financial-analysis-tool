@@ -1,0 +1,20 @@
+.github/workflows/ci.yml
+  s_be7467d8494cb0::t_fda5e2cc182574 28,30
+  s_be7467d8494cb0::t_861c6debfef218 57,59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a1d46481e669f03e57c707c94cc94b838c227b46",
+  "prompts": {},
+  "sessions": {
+    "s_be7467d8494cb0": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "4f977ab2-5650-41aa-87bb-53e4627eff55",
+        "model": "default"
+      },
+      "human_author": "Zixsa <50504962+Kozphy@users.noreply.github.com>"
+    }
+  }
+}
