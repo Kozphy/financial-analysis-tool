@@ -2,8 +2,8 @@
 
 This repository now includes two deployment-oriented GitHub Actions workflows:
 
-- [container-release.yml](C:/Users/Zixsa/Kozphy/financial-analysis-tool/.github/workflows/container-release.yml) for automated CLI container publishing to GitHub Container Registry
-- [deploy-dashboard.yml](C:/Users/Zixsa/Kozphy/financial-analysis-tool/.github/workflows/deploy-dashboard.yml) for automated Streamlit dashboard deployment to a Docker-capable Linux host over SSH
+- [container-release.yml](../.github/workflows/container-release.yml) for automated CLI container publishing to GitHub Container Registry
+- [deploy-dashboard.yml](../.github/workflows/deploy-dashboard.yml) for automated Streamlit dashboard deployment to a Docker-capable Linux host over SSH
 
 ## What Is Automated
 
@@ -34,8 +34,8 @@ This repository now includes two deployment-oriented GitHub Actions workflows:
 1. install development and runtime dependencies
 2. run the unit test suite
 3. verify packaging with `python -m build`
-4. build and push the dashboard image defined by [Dockerfile.dashboard](C:/Users/Zixsa/Kozphy/financial-analysis-tool/Dockerfile.dashboard)
-5. copy the remote compose file from [dashboard.compose.yaml](C:/Users/Zixsa/Kozphy/financial-analysis-tool/deploy/dashboard.compose.yaml)
+4. build and push the dashboard image defined by [Dockerfile.dashboard](../Dockerfile.dashboard)
+5. copy the remote compose file from [dashboard.compose.yaml](../deploy/dashboard.compose.yaml)
 6. log in to GitHub Container Registry on the remote host
 7. pull the target image and restart the dashboard with `docker compose up -d --wait`
 
@@ -107,9 +107,9 @@ This skips the build step and redeploys the selected image.
 
 ## Local And Remote Assets
 
-- runtime image: [Dockerfile.dashboard](C:/Users/Zixsa/Kozphy/financial-analysis-tool/Dockerfile.dashboard)
-- remote compose file: [dashboard.compose.yaml](C:/Users/Zixsa/Kozphy/financial-analysis-tool/deploy/dashboard.compose.yaml)
-- example runtime environment: [dashboard.env.example](C:/Users/Zixsa/Kozphy/financial-analysis-tool/deploy/dashboard.env.example)
+- runtime image: [Dockerfile.dashboard](../Dockerfile.dashboard)
+- remote compose file: [dashboard.compose.yaml](../deploy/dashboard.compose.yaml)
+- example runtime environment: [dashboard.env.example](../deploy/dashboard.env.example)
 
 ## Current Scope Boundary
 
