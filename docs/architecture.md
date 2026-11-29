@@ -98,7 +98,7 @@ flowchart TD
 
 ## Data Contracts
 
-- Financial input schema and metric definitions are documented in [data_dictionary.md](C:/Users/Zixsa/Kozphy/financial-analysis-tool/docs/data_dictionary.md).
+- Financial input schema and metric definitions are documented in [data_dictionary.md](../docs/data_dictionary.md).
 - ESG input schema, imputation rules, and derived fields are also documented there.
 - This keeps the business contract explicit instead of burying it in loader code alone.
 
@@ -128,7 +128,7 @@ main.py esg
   -> esg_visualization.py
 ```
 
-The detailed input-to-output flow for both paths is documented in [data_pipeline.md](C:/Users/Zixsa/Kozphy/financial-analysis-tool/docs/data_pipeline.md).
+The detailed input-to-output flow for both paths is documented in [data_pipeline.md](../docs/data_pipeline.md).
 
 ## Design Principles
 

@@ -50,24 +50,24 @@ Required fields:
 
 ### Processing Steps
 
-1. [loader.py](C:/Users/Zixsa/Kozphy/financial-analysis-tool/src/financial_analysis_tool/loader.py)
+1. [loader.py](../src/financial_analysis_tool/loader.py)
    - validates required columns
    - parses numeric values
    - sorts periods in `YYYY-Qn` order
 
-2. [metrics.py](C:/Users/Zixsa/Kozphy/financial-analysis-tool/src/financial_analysis_tool/metrics.py)
+2. [metrics.py](../src/financial_analysis_tool/metrics.py)
    - calculates revenue growth
    - calculates gross, operating, and net margin
    - calculates current ratio and debt ratio
    - builds the business summary
 
-3. [pipeline.py](C:/Users/Zixsa/Kozphy/financial-analysis-tool/src/financial_analysis_tool/pipeline.py)
+3. [pipeline.py](../src/financial_analysis_tool/pipeline.py)
    - coordinates loading, metric calculation, and output generation
 
-4. [reporting.py](C:/Users/Zixsa/Kozphy/financial-analysis-tool/src/financial_analysis_tool/reporting.py)
+4. [reporting.py](../src/financial_analysis_tool/reporting.py)
    - writes JSON and Markdown outputs
 
-5. [visualization.py](C:/Users/Zixsa/Kozphy/financial-analysis-tool/src/financial_analysis_tool/visualization.py)
+5. [visualization.py](../src/financial_analysis_tool/visualization.py)
    - writes SVG charts for trend review
 
 ### Outputs
@@ -121,7 +121,7 @@ Required fields:
 
 ### Processing Steps
 
-1. [esg_loader.py](C:/Users/Zixsa/Kozphy/financial-analysis-tool/src/financial_analysis_tool/esg_loader.py)
+1. [esg_loader.py](../src/financial_analysis_tool/esg_loader.py)
    - validates the ESG schema
    - removes duplicate company-year rows
    - fills selected missing values
@@ -129,19 +129,19 @@ Required fields:
    - labels the fill source as company history, sector median, or dataset median
    - derives `total_emissions_tco2e`, `carbon_intensity`, `emissions_change_pct`, and `esg_score_change`
 
-2. [esg_metrics.py](C:/Users/Zixsa/Kozphy/financial-analysis-tool/src/financial_analysis_tool/esg_metrics.py)
+2. [esg_metrics.py](../src/financial_analysis_tool/esg_metrics.py)
    - builds sector summaries
    - calculates correlation across key ESG fields
    - constructs latest-year risk signals
    - turns analysis into business-facing insights
 
-3. [esg_pipeline.py](C:/Users/Zixsa/Kozphy/financial-analysis-tool/src/financial_analysis_tool/esg_pipeline.py)
+3. [esg_pipeline.py](../src/financial_analysis_tool/esg_pipeline.py)
    - coordinates cleaning, analysis, and output generation
 
-4. [esg_reporting.py](C:/Users/Zixsa/Kozphy/financial-analysis-tool/src/financial_analysis_tool/esg_reporting.py)
+4. [esg_reporting.py](../src/financial_analysis_tool/esg_reporting.py)
    - writes JSON, Markdown, and cleaned CSV outputs
 
-5. [esg_visualization.py](C:/Users/Zixsa/Kozphy/financial-analysis-tool/src/financial_analysis_tool/esg_visualization.py)
+5. [esg_visualization.py](../src/financial_analysis_tool/esg_visualization.py)
    - writes PNG charts using matplotlib and seaborn
 
 ### Outputs
@@ -155,16 +155,16 @@ Required fields:
 
 ## Delivery Surfaces
 
-- [cli.py](C:/Users/Zixsa/Kozphy/financial-analysis-tool/src/financial_analysis_tool/cli.py)
+- [cli.py](../src/financial_analysis_tool/cli.py)
   - default command runs the financial pipeline
   - `esg` subcommand runs the ESG pipeline
-- [dashboard.py](C:/Users/Zixsa/Kozphy/financial-analysis-tool/src/financial_analysis_tool/dashboard.py)
+- [dashboard.py](../src/financial_analysis_tool/dashboard.py)
   - top-level Streamlit launcher for both workflows
-- [financial_dashboard.py](C:/Users/Zixsa/Kozphy/financial-analysis-tool/src/financial_analysis_tool/financial_dashboard.py)
+- [financial_dashboard.py](../src/financial_analysis_tool/financial_dashboard.py)
   - Streamlit UI for the financial workflow
-- [esg_dashboard.py](C:/Users/Zixsa/Kozphy/financial-analysis-tool/src/financial_analysis_tool/esg_dashboard.py)
+- [esg_dashboard.py](../src/financial_analysis_tool/esg_dashboard.py)
   - Streamlit UI for ESG review, watchlist analysis, and cleaning audit
-- [main.py](C:/Users/Zixsa/Kozphy/financial-analysis-tool/main.py)
+- [main.py](../main.py)
   - raw-checkout entrypoint
 
 ## Controls And Assumptions
@@ -176,6 +176,6 @@ Required fields:
 
 ## Related Documents
 
-- [README.md](C:/Users/Zixsa/Kozphy/financial-analysis-tool/README.md)
-- [architecture.md](C:/Users/Zixsa/Kozphy/financial-analysis-tool/docs/architecture.md)
-- [data_dictionary.md](C:/Users/Zixsa/Kozphy/financial-analysis-tool/docs/data_dictionary.md)
+- [README.md](../README.md)
+- [architecture.md](../docs/architecture.md)
+- [data_dictionary.md](../docs/data_dictionary.md)
