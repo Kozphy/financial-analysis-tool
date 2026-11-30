@@ -1,249 +1,235 @@
-# Growth Equity / PE Underwriting Workflow
+# Financial Analysis Platform
 
-**Turn financial statements into a reproducible underwriting decision: cash bridges, DCF, sensitivity, risk signals and a memo whose numbers are locked by tests.**
+Production-grade financial analysis workspace designed for AI-native product teams building a Bloomberg Lite + AI Financial Analyst experience.
 
-**Problem:** spreadsheet underwriting mixes reported facts with assumptions, breaks silently when a formula changes, and is hard for a reviewer to reproduce. Every new company or quarter repeats the same manual work.
+This repository is intentionally **specification-first**. It starts with product, architecture, roadmap, and agent operating rules before implementation, so human teams and coding agents can align on scope, interfaces, quality gates, and delivery sequencing.
 
-**Solution:** a tested Python workflow (standard library only for the core) that keeps reported facts separate from analyst assumptions, computes the bridges and valuation, flags risks with explainable rules, and ends in a monitoring stance with a JSONL decision log.
+## Project Overview
 
-**Who this is for:** investment and deal teams (growth equity, PE, deal advisory, buy-side), finance and FP&A teams that repeat the same statement analysis every period, and anyone who needs an analysis a reviewer can re-run.
+Financial Analysis Platform helps investors, analysts, auditors, and finance professionals:
 
-**Example outcome** (Apple FY2025, published statements, illustrative assumptions): base case **$143.49** per share, downside **$114.84**, upside **$193.47**; about 78% of value sits in the terminal value, so the stance is **Watch**, not Invest.
+- upload financial statements and supporting schedules
+- normalize and store statement data
+- analyze company performance across periods
+- compute financial ratios and trend diagnostics
+- detect risk signals and anomalies
+- run DCF valuation workflows
+- generate AI-powered investment and review reports
 
-**Sample output:** [`docs/sample-report.md`](docs/sample-report.md) · full memo: [`case_studies/apple_fy2025.md`](case_studies/apple_fy2025.md)
-**Hire me for this:** [Financial Analysis Automation](SERVICE.md)
+The target product is a practical middle ground between a spreadsheet-heavy analyst workflow and a full terminal platform: **faster than manual modeling, more auditable than ad hoc AI chat, and simpler than enterprise financial data platforms**.
 
-How it works:
-
-```text
-Accounting
-        ↓
-Underwriting
-        ↓
-Valuation
-        ↓
-Risk
-        ↓
-Monitoring decision
-```
-
-The point of the repo is not a feature catalog. It is an **IC-style case** you can skim in minutes, then re-run from tested code.
-
-## IC case study (start here)
-
-### Apple FY2025 — underwriting memo
-
-Read: [`case_studies/apple_fy2025.md`](case_studies/apple_fy2025.md)  
-Source data: [`data/apple_fy2025_case.csv`](data/apple_fy2025_case.csv)
-
-**What the workflow does**
-
-1. Extract reported FY2025 statement facts (revenue, net income, CFO, capex, cash/securities, debt, shares, Services, Greater China).
-2. Underwrite cash generation: CFO − capex FCF proxy and net cash / net debt bridge.
-3. Value with explicit FCF growth path, DCF, and WACC × terminal-growth sensitivity.
-4. Surface risks that would matter in a diligence or monitoring context (terminal-value dependence, growth fade, geographic exposure, share-count dynamics).
-5. Keep reported facts separate from analyst assumptions so an associate can audit the model.
-
-**Investment takeaway (illustrative, educational only)**
-
-| Field | Working stance |
-|---|---|
-| IC-style conclusion | **Watch** |
-| Why | Franchise-quality cash generation and net cash are clear in the filings, but base-case value is highly sensitive to WACC and terminal growth; public data alone does not close commercial / geographic diligence. |
-| Base-case model output | Implied value ≈ **$143.49 / share** at 8.0% WACC and 2.5% terminal growth |
-| Downside / stress lens | Same FCF path at higher WACC / lower g (see sensitivity table in the memo) |
-| Monitoring language in code | Stable enums `HOLD` / `REVIEW` / `ENGAGE` / `REDUCE_EXPOSURE` / `ENHANCED_DUE_DILIGENCE` → PE labels **Invest / Watch / Engage / Reduce** (`pe_action`). **Pass** is IC-only. Explainable drivers + JSONL audit; no ML. |
-
-> Educational portfolio artifact with illustrative assumptions. Not investment advice, not a price target, and not a private-deal recommendation.
-
-### Reproduce the IC recommendation (exact commands)
-
-IC conclusion in the memo is **Watch**, backed by tested bridges and DCF outputs (not a live market call).
-
-```bash
-# from repo root
-python -m pip install -e ".[dev]"
-pytest tests/test_case_study.py -q
-```
-
-Expected: all case-study tests pass (FCF **98,767**, net debt **−33,763**, base **$143.49**, downside **$114.84**, upside **$193.47**, full sensitivity table).
-
-```bash
-python -c "from financial_analysis_tool.case_study import CompanySnapshot, run_dcf_case, dcf_sensitivity; s=CompanySnapshot(416161,112010,111482,12715,132420,98657,14773.26); g=[0.07,0.06,0.05,0.045,0.04]; b=run_dcf_case(s,g,0.08,0.025); d=run_dcf_case(s,g,0.09,0.02); u=run_dcf_case(s,g,0.07,0.03); print('FCF', s.free_cash_flow_proxy); print('net_debt', s.net_debt); print('base', round(b.implied_value_per_share,2)); print('downside', round(d.implied_value_per_share,2)); print('upside', round(u.implied_value_per_share,2)); print('IC_stance', 'Watch')"
-```
-
-Expected stdout:
+## Repository Shape
 
 ```text
-FCF 98767
-net_debt -33763
-base 143.49
-downside 114.84
-upside 193.47
-IC_stance Watch
-```
-
-Full walkthrough (assumptions, DD gaps, sensitivity grid): [`case_studies/apple_fy2025.md`](case_studies/apple_fy2025.md) Appendix D.
-## Who this is for
-
-Built to read cleanly for:
-
-- Growth Equity / PE associates (underwriting + monitoring)
-- Deal Advisory / transaction support (bridges, sensitivity, diligence gaps)
-- Buy-side analysts who want audited assumptions over slideware
-
-Less optimized as a sell-side “stock pitch toolkit,” though the same engines can support research memos.
-
-## Why it exists
-
-Many finance portfolios stop at spreadsheets or notebooks. This repo shows how underwriting can become a **tested decision workflow**: statement facts → cash bridges → valuation → risk signals → monitoring actions, with assumptions you can challenge in an IC discussion.
-
-## Setup
-
-Base install:
-
-```bash
-python -m pip install -e .
-```
-
-Development and tests:
-
-```bash
-python -m pip install -e .[dev]
-pytest
-```
-
-API (optional):
-
-```bash
-python -m pip install -e .[api]
-python -m uvicorn financial_analysis_tool.api.app:app --reload
-```
-
-Full environment:
-
-```bash
-python -m pip install -e .[full]
-```
-
-## Repository layout
-
-```text
-financial-analysis-tool/
-├── case_studies/
-│   └── apple_fy2025.md          # IC-style underwriting memo
-├── data/
-│   └── apple_fy2025_case.csv
-├── docs/
-│   ├── architecture.md
-│   ├── data_pipeline.md
-│   ├── data_dictionary.md
-│   └── finance_portfolio_track.md
-├── src/financial_analysis_tool/
-│   ├── case_study.py            # snapshot, FCF/net-debt bridges, DCF case
-│   ├── valuation.py
-│   ├── forecasting.py
-│   ├── metrics.py
-│   ├── risk_signals.py
-│   ├── decision_engine.py
-│   ├── portfolio_risk.py
-│   ├── pipeline.py / esg_pipeline.py
-│   └── api/
+financial-analysis-platform/
+├── README.md
+├── PRD.md
+├── ARCHITECTURE.md
+├── ROADMAP.md
+├── AGENTS.md
+├── backend/
+├── frontend/
 ├── tests/
-│   └── test_case_study.py
-├── main.py
-├── streamlit_app.py
-└── pyproject.toml
+└── docs/
 ```
 
-## Supporting toolkit (secondary)
+## What This Repository Contains
 
-These modules support the IC workflow; they are not the hero.
+- `README.md`: product-facing overview and developer entry point
+- `PRD.md`: product requirements document with scope, personas, and acceptance criteria
+- `ARCHITECTURE.md`: system design for Streamlit, FastAPI, SQLite/PostgreSQL, and AI reasoning services
+- `ROADMAP.md`: phased execution plan from upload to AI assurance
+- `AGENTS.md`: agent responsibilities for AI-native delivery
 
-### Underwriting & valuation
+## Features
 
-- Statement metrics: revenue growth, gross / operating / net margin, current ratio, debt ratio (`metrics.py`)
-- Forecasting: growth rates, CAGR, base / bull / bear paths (`forecasting.py`)
-- Valuation: PV, Gordon terminal value, DCF EV → equity → per share, simple comps helper (`valuation.py`)
-- Case runner: FCF proxy, net-debt bridge, growth-path DCF, WACC × g sensitivity (`case_study.py`)
+### Analyst Workflow
 
-### Risk & monitoring
+- Financial statement upload for PDF, Excel, CSV, and structured templates
+- Company workspace with reporting-period organization
+- Review queue for extracted fields, parser confidence, and validation flags
+- Ratio dashboard for profitability, liquidity, leverage, efficiency, and cash metrics
+- Multi-period trend analysis with variance explanations
+- Risk signal layer with explainable red flags and severity levels
+- DCF valuation model with assumptions, scenarios, and sensitivity tables
+- AI-generated investment and audit-style reports with citations and caveats
 
-- Portfolio risk: returns, volatility, Sharpe, historical VaR, Expected Shortfall, max drawdown (`portfolio_risk.py`)
-- Explainable financial / ESG signals (`risk_signals.py`)
-- Deterministic monitoring decisions with PE label mapping and audit trail (`decision_engine.py`, `decision_audit.py`)
-- ESG quality, carbon intensity, governance / controversy inputs (`esg_*`)
+### Platform Capabilities
 
-### Optional surfaces
+- File ingestion and normalized financial data model
+- Rule-based financial reasoning engine
+- AI Analyst engine backed by OpenAI for summary generation and memo drafting
+- Reporting engine for Markdown, PDF, and JSON exports
+- Auditability for data lineage, assumptions, and generated outputs
+- API-first backend for future integrations and automation
 
-FastAPI can expose the same logic as JSON for demos:
+## Screenshots
 
-- `GET /health`, `GET /companies`
-- `GET /features/{company}`, `GET /signals/{company}`
-- `GET /risk/{company}`, `GET /decisions/{company}`
-- `POST /pipeline/run`
+Planned product surfaces:
 
-Optional surfaces (API / Streamlit / charts) exist for walkthroughs; they are **not** required for the IC memo and are not the main path.
+1. **Upload Workspace**
+   - drag-and-drop financial statements
+   - extraction status, parser confidence, and validation flags
 
-### Quick examples
+2. **Company Analysis Dashboard**
+   - normalized income statement, balance sheet, cash flow views
+   - ratio cards, period-over-period changes, trend charts
 
-Revenue scenarios:
+3. **Risk & Valuation Workspace**
+   - explainable risk signals
+   - DCF assumptions, sensitivities, and investment conclusion panel
 
-```python
-from financial_analysis_tool.forecasting import scenario_forecast
+4. **AI Analyst Report View**
+   - generated memo with citations to source data, assumptions, and caveats
 
-forecast = scenario_forecast(
-    latest_value=1_000,
-    base_growth=0.06,
-    bull_growth=0.10,
-    bear_growth=-0.02,
-    periods=5,
-)
+Recommended screenshot files once UI exists:
+
+- `docs/screenshots/upload-workspace.png`
+- `docs/screenshots/company-analysis-dashboard.png`
+- `docs/screenshots/risk-valuation-workspace.png`
+- `docs/screenshots/ai-analyst-report.png`
+
+## Architecture Summary
+
+- **Frontend:** `Streamlit`
+  - analyst-facing workspace for upload, review, ratios, valuation, and report generation
+- **Backend:** `FastAPI`
+  - file ingestion, parsing, financial analytics, risk scoring, valuation, and AI orchestration APIs
+- **Database:** `SQLite` for MVP, `PostgreSQL` for production scale
+- **AI Layer:** `OpenAI` plus a deterministic financial reasoning and validation layer
+- **Testing:** unit, integration, scenario, and evaluation tests under `tests/`
+
+High-level flow:
+
+```text
+Financial statements
+        ↓
+Upload + extraction
+        ↓
+Normalization + validation
+        ↓
+Ratios + trend analysis + risk signals
+        ↓
+DCF valuation
+        ↓
+AI analyst synthesis
+        ↓
+Reports, dashboards, and API responses
 ```
 
-Portfolio risk:
+## Installation
 
-```python
-from financial_analysis_tool.portfolio_risk import (
-    annualized_volatility,
-    expected_shortfall,
-    historical_var,
-    max_drawdown,
-    sharpe_ratio,
-    simple_returns,
-)
+### Prerequisites
 
-prices = [100, 103, 101, 108, 104, 111]
-returns = simple_returns(prices)
+- Python 3.11+
+- `pip`
+- virtual environment tool (`venv` recommended)
+
+### Initial setup
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install --upgrade pip
 ```
 
-## One-line summary
+## Development Setup
 
-> Tested Apple FY2025 underwriting workflow: accounting → cash bridges → DCF/sensitivity → risk → monitoring decision — with reproducible assumptions a PE associate can challenge.
+### Backend (FastAPI skeleton)
 
-## Service option
+```bash
+pip install -r backend/requirements.txt
+# from repository root so `backend` is importable
+set PYTHONPATH=.
+uvicorn backend.app.main:app --reload
+```
 
-I run this workflow as a paid analysis or adapt it to your data. See [SERVICE.md](SERVICE.md) for deliverables, scope and indicative pricing.
+### Frontend (Streamlit skeleton)
 
-| Level | What you get |
-|---|---|
-| Quick analysis | One company and period: cash bridge, DCF and sensitivity grid in a short memo |
-| Professional analysis | Up to three companies or periods, risk signals, scenarios, diligence gap list, decision memo |
-| Implementation | The workflow on your data format as a repeatable, tested tool |
+```bash
+pip install -r frontend/requirements.txt
+set PYTHONPATH=.
+streamlit run frontend/app.py
+```
 
-Request work: [open an Audit request](https://github.com/Kozphy/Kozphy/issues/new?template=audit-request.yml) · Portfolio: [kozphy.github.io](https://kozphy.github.io)
+### Tests
 
-## Next milestones
+```bash
+set PYTHONPATH=.
+pytest backend/tests -q
+```
 
-1. Time-stamped peer comps (label illustrative vs live).
-2. Tighten FCFF / NWC bridges beyond the CFO − capex proxy where filings allow.
-3. Keep model governance: every IC headline number stays locked in `tests/test_case_study.py`.
+### Optional extras for later phases
 
-See [`docs/finance_portfolio_track.md`](docs/finance_portfolio_track.md) for the broader roadmap.
+```bash
+pip install openai pypdf pdfplumber openpyxl alembic ruff mypy
+```
+## Deployment Plan
 
-## Scope & disclaimer
+### MVP deployment
 
-Bundled data and analytics are for education, portfolio demonstration, and software practice. They are not investment advice, regulatory reporting, or a recommendation to buy, sell, or invest in any security or private deal.
+- **Frontend:** Streamlit Community Cloud or containerized Streamlit service
+- **Backend:** FastAPI on Render, Railway, Fly.io, or AWS App Runner
+- **Database:** SQLite for local/demo; managed PostgreSQL for shared environments
+- **Storage:** local filesystem for demo, object storage in production
+
+### Production deployment target
+
+- Streamlit behind authenticated access
+- FastAPI container deployed to managed cloud runtime
+- PostgreSQL with daily backups
+- object storage for uploaded statements and generated reports
+- background workers for extraction and report generation
+- observability for request tracing, model latency, and job status
+
+### Environment variables
+
+Expected examples:
+
+- `OPENAI_API_KEY`
+- `DATABASE_URL`
+- `APP_ENV`
+- `REPORT_STORAGE_PATH`
+- `LOG_LEVEL`
+
+## Delivery Model
+
+This repo is designed for **spec-first AI-native execution**:
+
+1. define the product contract in `PRD.md`
+2. define system boundaries in `ARCHITECTURE.md`
+3. phase execution in `ROADMAP.md`
+4. assign responsibilities in `AGENTS.md`
+5. implement backend, frontend, and tests against those contracts
+
+## Future Roadmap
+
+Short version:
+
+1. upload and normalize statements
+2. compute ratios and trends
+3. detect explainable risks
+4. run DCF and scenarios
+5. generate AI analyst reports
+6. add AI assurance and governance layers
+
+For detailed phase planning, see [`ROADMAP.md`](ROADMAP.md).
+
+## Documentation Index
+
+- Product requirements: [`PRD.md`](PRD.md)
+- Architecture design: [`ARCHITECTURE.md`](ARCHITECTURE.md)
+- Delivery phases: [`ROADMAP.md`](ROADMAP.md)
+- Agent operating model: [`AGENTS.md`](AGENTS.md)
+
+## Guiding Principles
+
+- Specification before implementation
+- Explainability over opaque automation
+- Deterministic financial calculations where possible
+- AI as analyst copilot, not unquestioned authority
+- Strong audit trail for data, assumptions, and outputs
+- Modular architecture that can scale from solo analyst tool to multi-user platform
 
 ## License
 

@@ -1,0 +1,17 @@
+{
+  "company_name": "Demo Company",
+  "periods": [
+    {
+      "period": "2025-Q4",
+      "statement_type": "combined",
+      "revenue": 1840000,
+      "cost_of_revenue": 690000,
+      "operating_expenses": 480000,
+      "net_income": 372000,
+      "current_assets": 1205000,
+      "current_liabilities": 568000,
+      "total_assets": 2930000,
+      "total_liabilities": 1055000
+    }
+  ]
+}
