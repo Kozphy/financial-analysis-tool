@@ -1,0 +1,235 @@
+backend/app/engines/dcf_engine/__init__.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1
+backend/app/engines/ai_analyst_engine/__init__.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1
+frontend/components/__init__.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1
+backend/app/api/__init__.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1
+backend/app/engines/upload_engine/parser.py
+  s_64fb3dc90a2428::t_11d2cd2a854933 1,7-12,16,20,23-52
+  s_64fb3dc90a2428::t_f917ef681d9614 2-6,13-15,17-19,21-22,53-54
+ARCHITECTURE.md
+  s_64fb3dc90a2428::t_7bafebb45329c1 1-396
+backend/app/services/analysis_service.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-20
+backend/app/repositories/company_repository.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-26
+backend/app/services/__init__.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1
+frontend/state/session.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-21
+backend/app/api/routes/companies.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-35
+ROADMAP.md
+  s_64fb3dc90a2428::t_7bafebb45329c1 1-4,7-15,20-191
+  s_64fb3dc90a2428::t_cc5fe76c963649 5-6,16-19
+backend/app/workers/__init__.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1
+backend/app/engines/reporting_engine/__init__.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1
+backend/app/api/routes/statements.py
+  s_64fb3dc90a2428::t_4340a84543830a 1-90
+backend/app/api/schemas/risks.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-15
+backend/requirements.txt
+  s_64fb3dc90a2428::t_51c0af2b97afea 8-10
+  s_64fb3dc90a2428::t_f917ef681d9614 1-7,11
+backend/app/engines/ratio_engine/__init__.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1
+backend/app/services/statement_service.py
+  s_64fb3dc90a2428::t_0337c895aafeb5 1-64
+backend/app/api/schemas/reports.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-25
+backend/app/engines/trend_engine/analyzer.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-37
+backend/app/models/entities.py
+  s_64fb3dc90a2428::t_468e5a0bc003d4 5,13-16,23
+  s_64fb3dc90a2428::t_c109514af8f757 39-41,45,53,57-59,64
+  s_64fb3dc90a2428::t_f4c94cbac4119a 42,60-61
+  s_64fb3dc90a2428::t_f917ef681d9614 1-4,6-12,17-22,24-38,43-44,46-52,54-56,62-63,65-76,78-86,88-97
+  s_64fb3dc90a2428::t_5b1c589978b661 77,87,98
+backend/app/api/routes/uploads.py
+  s_64fb3dc90a2428::t_e1827746760262 5-7,10-11,22,25-34,36-55,61-65
+  s_64fb3dc90a2428::t_f917ef681d9614 1-4,8-9,12-21,23-24,35,56-60,66-67
+backend/app/api/schemas/trends.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-18
+backend/app/engines/upload_engine/__init__.py
+  s_64fb3dc90a2428::t_f27c59aec8a3b2 1-6
+backend/app/engines/upload_engine/schema.py
+  s_64fb3dc90a2428::t_7d6b055f3a9de8 142
+  s_64fb3dc90a2428::t_98e4e408a3625c 1-141,143-164
+frontend/pages/1_Upload_Workspace.py
+  s_64fb3dc90a2428::t_6eeb231fefeed7 1,5,8,10,13,17-159
+  s_64fb3dc90a2428::t_f917ef681d9614 2-4,6-7,9,11-12,14-16
+backend/app/engines/trend_engine/__init__.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1
+frontend/components/validation_panel.py
+  s_64fb3dc90a2428::t_0a2d3ecd749278 1-23
+backend/app/core/__init__.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1
+backend/app/engines/__init__.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1
+backend/tests/__init__.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1
+backend/app/api/schemas/ratios.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-18
+frontend/pages/2_Company_Analysis.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-36
+backend/app/engines/risk_engine/__init__.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1
+backend/app/core/logging.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-16
+backend/app/workers/jobs.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-13
+backend/tests/test_ratio_engine.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-26
+frontend/services/api_client.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-34,84-107
+  s_64fb3dc90a2428::t_ec365acb94f12e 35-83
+backend/tests/test_upload_api.py
+  s_64fb3dc90a2428::t_7908b45ce50d0e 1-85
+backend/app/repositories/upload_repository.py
+  s_64fb3dc90a2428::t_78960039e16ced 1-54
+backend/app/repositories/__init__.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1
+backend/app/api/routes/analysis.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-59
+backend/app/engines/upload_engine/normalize.py
+  s_64fb3dc90a2428::t_fbcee9f401989b 1-53
+backend/app/core/config.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-30
+backend/app/engines/upload_engine/json_parser.py
+  s_64fb3dc90a2428::t_5ce4a2067f9e84 1-95
+backend/app/db/__init__.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1
+backend/app/engines/ai_analyst_engine/generator.py
+  s_64fb3dc90a2428::t_a0c4854df84ad2 24-25,27-30,32-50
+  s_64fb3dc90a2428::t_f917ef681d9614 1-23,26,31
+backend/app/services/upload_service.py
+  s_64fb3dc90a2428::t_f917ef681d9614 2-4,8-14,21-27,31-32,42-44,64-65,71
+  s_64fb3dc90a2428::t_6b75a01fc490e0 46-59
+  s_64fb3dc90a2428::t_f63287e0463fe1 1,5-7,15-20,28-30,33-41,45,60-63,66-70,72-142
+backend/app/api/schemas/companies.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-21
+backend/tests/test_health.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-5,7-11
+  s_64fb3dc90a2428::t_fa8c318bfcc9a4 6
+backend/app/engines/upload_engine/excel_parser.py
+  s_64fb3dc90a2428::t_1ece059c69c2b1 1-16,19-21,33-34,36-65
+  s_64fb3dc90a2428::t_3897e7c7ca4a37 17-18,22-32,35
+backend/tests/test_upload_parsers.py
+  s_64fb3dc90a2428::t_9f33d4997f838a 1-41
+backend/app/services/report_service.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-49
+frontend/components/risk_table.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-13
+backend/tests/fixtures/sample_statement.json
+  s_64fb3dc90a2428::t_40ce674ddfb1a3 1-17
+backend/app/api/schemas/common.py
+  s_64fb3dc90a2428::t_86481ae8e48b3e 23
+  s_64fb3dc90a2428::t_f917ef681d9614 1-22
+backend/app/api/schemas/dcf.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-24
+backend/app/engines/ratio_engine/calculator.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-42
+backend/app/api/schemas/__init__.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-2,4-8,10-23,27-29,31
+  s_64fb3dc90a2428::t_2c9df3dec84324 3,9,24-26,30
+backend/app/__init__.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-3
+frontend/pages/3_Risk_and_Valuation.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-47
+backend/app/repositories/base.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-12
+backend/app/api/schemas/statements.py
+  s_64fb3dc90a2428::t_a604d03e542bfd 1-40
+backend/app/api/router.py
+  s_64fb3dc90a2428::t_91484ae4ad9904 7,13
+  s_64fb3dc90a2428::t_f917ef681d9614 1-6,8-12,14-16
+frontend/pages/4_AI_Analyst_Report.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-22
+backend/app/repositories/statement_repository.py
+  s_64fb3dc90a2428::t_210b13f65a353f 10
+  s_64fb3dc90a2428::t_c0498c4fc30541 87
+  s_64fb3dc90a2428::t_5bc3c4b09b37ac 1-9,11-86,88-91
+backend/tests/conftest.py
+  s_64fb3dc90a2428::t_29d37c1ce526de 13-14,19,22,25,44,49
+  s_64fb3dc90a2428::t_efddc86c9894bf 23-24,45-46
+  s_64fb3dc90a2428::t_0c62f52fa944e6 1-12,15-18,20-21,26-43,47-48,50-58
+backend/app/api/schemas/uploads.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-5,7,9-18,22-26,28,30
+  s_64fb3dc90a2428::t_f3e94b3238df92 6,8,19-21,27,29,31-36
+backend/app/engines/upload_engine/pdf_parser.py
+  s_64fb3dc90a2428::t_703012bb33b730 1-107
+backend/app/services/dcf_service.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-28
+backend/README.md
+  s_64fb3dc90a2428::t_1895f75722af46 1-2,19-20
+  s_64fb3dc90a2428::t_db3d501c285042 3,5-12,17,22-28,30,33
+  s_64fb3dc90a2428::t_f917ef681d9614 4,13-16,18,21,29,31-32,34-35
+backend/app/api/routes/__init__.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1
+frontend/components/metric_cards.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-16
+README.md
+  s_64fb3dc90a2428::t_7bafebb45329c1 1,3,5,7,9,11-17,19,21,24-33,36,38-42,44,46,48-55,57,59-64,66,68,70-72,74-76,78-80,82-83,85,87-90,92,94-100,102,104-118,120,122,124-126,128,131,133,136-137,164,167,169,171-174,176,178-183,185,187,189-193,195,197,199-203,205,207,209-214,216,218,220-223,225,227-232
+  s_64fb3dc90a2428::t_48f3af63c86749 132,138,141-144,147,150-152,155,158-159,162,165
+backend/app/api/routes/dcf.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-19
+backend/app/api/routes/health.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-17
+AGENTS.md
+  s_64fb3dc90a2428::t_7bafebb45329c1 1-353
+PRD.md
+  s_64fb3dc90a2428::t_7bafebb45329c1 1-270
+frontend/README.md
+  s_64fb3dc90a2428::t_f917ef681d9614 15,17-18,20,23
+  s_64fb3dc90a2428::t_1895f75722af46 1-2,4,16,21-22
+  s_64fb3dc90a2428::t_4a824a42a471c4 3,5-14,19
+backend/app/api/routes/reports.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-26
+backend/app/main.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-4,7-12,22-26,28-32
+  s_64fb3dc90a2428::t_42d8a0b96605f7 5-6,13-21,27
+frontend/requirements.txt
+  s_64fb3dc90a2428::t_f917ef681d9614 1-4
+backend/app/engines/upload_engine/validator.py
+  s_64fb3dc90a2428::t_81448c1ead732c 1-115
+pyproject.toml
+  s_64fb3dc90a2428::t_e7ce8816c5b85c 77-78
+frontend/app.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-27
+backend/app/engines/reporting_engine/exporter.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-18
+backend/app/models/__init__.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-12
+backend/app/engines/upload_engine/csv_parser.py
+  s_64fb3dc90a2428::t_ef4c898f30f0c6 143-156,159
+  s_64fb3dc90a2428::t_25eb6a7e186bcd 1-8,10-117,129-130,132-142,157-158
+  s_64fb3dc90a2428::t_fb6329ce81101b 118-128,131
+  s_64fb3dc90a2428::t_07a81782ffe254 9
+backend/app/engines/dcf_engine/valuation.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-43
+backend/app/db/session.py
+  s_64fb3dc90a2428::t_54c50204146b47 12,18-33
+  s_64fb3dc90a2428::t_f917ef681d9614 1-11,13-17,34-42
+backend/app/engines/risk_engine/rules.py
+  s_64fb3dc90a2428::t_f917ef681d9614 1-66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8058dc411a05e5117fba70c345fac44691280840",
+  "prompts": {},
+  "sessions": {
+    "s_64fb3dc90a2428": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b0cc7ad6-daac-425c-b2a5-99109023464b",
+        "model": "default"
+      },
+      "human_author": "Zixsa <dbdf0147@gmail.com>"
+    }
+  }
+}
