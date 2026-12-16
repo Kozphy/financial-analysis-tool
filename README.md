@@ -248,3 +248,10 @@ Bundled data and analytics are for education, portfolio demonstration, and softw
 ## License
 
 Proprietary. See [`LICENSE`](LICENSE).
+
+
+## DCF sensitivity demonstration
+
+![Illustrative DCF sensitivity matrix](docs/portfolio/dcf-sensitivity.png)
+
+Illustrative model output across 15 WACC and terminal-growth scenarios. Apple FY2025 illustrative assumptions; not a live security valuation, price target, or investment recommendation.
